@@ -1,21 +1,29 @@
 #include <stdexcept>
 #include <iostream>
 #include <string>
+#include <array>
+#include <utility>
 
-using namespace std;
 
-enum Card
+enum class Card
 {
     Jack,
     Queen,
     King
 };
 
-enum Player
+enum class Player
 {
     one,
     two
 };
+
+const std::array<std::pair<Card, Card>, 6> AllHands{{
+    {Card::Jack, Card::Queen}, {Card::Jack, Card::King},
+    {Card::Queen, Card::Jack}, {Card::Queen, Card::King},
+    {Card::King, Card::Jack}, {Card::King, Card::Queen},
+}};
+
 
 using History = std::string;
 
@@ -67,6 +75,6 @@ int payoff(const Card& p1, const Card& p2, const History& history, const Player&
 
 int main()
 {
-    cout << "Hello World!" << endl;
+    std::cout << "Hello World!" << std::endl;
     return 0;
 }
