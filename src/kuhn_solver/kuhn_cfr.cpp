@@ -180,6 +180,26 @@ double cfr(std::map<std::string, InfoSet> &nodes, const Card &player_one_card, c
 
 int main()
 {
-    std::cout << "Hello World!" << std::endl;
+    std::cout << "Kuhn Poker" << std::endl;
+
+    std::map<std::string, InfoSet> nodes;
+
+    for (int i = 1; i <= 100'000; i++)
+    {
+        for (const std::pair<Card, Card>& hand : AllHands) {
+            cfr(nodes, hand.first, hand.second, "", 1.0, 1.0);
+        }
+    }
+    // sets dp to 4
+    std::cout << std::fixed << std::setprecision(4);
+    
+    std::cout << "Nodes: " << nodes.size() << '\n';
+    std::cout << std::fixed << std::setprecision(4);
+    for (const auto& [key, node] : nodes) {
+        const auto [pass_p, bet_p] = node.average_strategy();
+        std::cout << key << ' ' << pass_p << ' ' << bet_p << '\n';
+    }
+
+
     return 0;
 }
