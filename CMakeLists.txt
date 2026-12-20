@@ -6,7 +6,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 # Compiled once, shared by both the app and the tests
-add_library(flopwise_core src/kuhn_cfr.cpp)
+add_library(flopwise_core 
+            src/info_set.cpp
+            src/kuhn_cfr.cpp
+)
 target_include_directories(flopwise_core PUBLIC src)
 
 # Main solver executable

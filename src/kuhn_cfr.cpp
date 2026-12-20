@@ -75,29 +75,6 @@ std::string make_infoset_key(const Card &card, const History &history)
     return key;
 }
 
-// InfoSet 
-std::array<double, 2> InfoSet::current_strategy() const
-{
-    const double total = std::max(0.0, regret_sum[0]) + std::max(0.0, regret_sum[1]);
-
-    if (total > 0.0)
-    {
-        return {std::max(0.0, regret_sum[0]) / total, std::max(0.0, regret_sum[1]) / total};
-    }
-    return {0.5, 0.5};
-}
-
-// InfoSet
-std::array<double, 2> InfoSet::average_strategy() const
-{
-
-    const double total = strategy_sum[0] + strategy_sum[1];
-    if (total > 0.0)
-    {
-        return {strategy_sum[0] / total, strategy_sum[1] / total};
-    }
-    return {0.5, 0.5};
-}
 
 double cfr(std::map<std::string, InfoSet> &nodes, const Card &player_one_card, const Card &player_two_card, const History &history, double player_one_reach, double player_two_reach)
 {
