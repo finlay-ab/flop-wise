@@ -32,7 +32,10 @@ FetchContent_MakeAvailable(googletest)
 # Tests (registered individually with CTest)
 enable_testing()
 
-add_executable(test_kuhn tests/test_kuhn.cpp)
+add_executable(test_kuhn 
+               tests/test_info_set.cpp
+               tests/test_kuhn.cpp
+)
 target_link_libraries(test_kuhn PRIVATE flopwise_core GTest::gtest_main)
 
 include(GoogleTest)
