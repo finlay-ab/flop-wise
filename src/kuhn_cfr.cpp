@@ -7,6 +7,8 @@
 #include <array>
 #include <map>
 
+#include <vector>
+
 
 bool is_terminal(const History &history)
 {
@@ -91,8 +93,8 @@ double cfr(std::map<std::string, InfoSet> &nodes, const Card &player_one_card, c
     Card active_card = (player == Player::one) ? player_one_card : player_two_card;
     InfoSet &node = nodes[make_infoset_key(active_card, history)];
 
-    std::array<double, 2> strategy = node.current_strategy();
-    std::array<double, 2> action_values{0.0, 0.0};
+    std::vector<double> strategy = node.current_strategy();
+    std::vector<double> action_values{0.0, 0.0};
 
     // recurse actions
     for (int action = 0; action < 2; action++)

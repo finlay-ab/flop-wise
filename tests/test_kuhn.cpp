@@ -83,10 +83,11 @@ TEST(KuhnSolverTest, ConvergesToNashEquilibrium) {
 
     // Every info set must yield a valid, NaN-free probability distribution.
     for (const auto& [key, node] : nodes) {
-        const auto [pass_p, bet_p] = node.average_strategy();
-        EXPECT_FALSE(std::isnan(pass_p)) << "NaN pass probability at " << key;
-        EXPECT_FALSE(std::isnan(bet_p)) << "NaN bet probability at " << key;
-        EXPECT_NEAR(1.0, pass_p + bet_p, 1e-9) << "Does not sum to 1 at " << key;
+        const auto strategy = node.average_strategy();
+            ASSERT_EQ(2u, strategy.size()) << "Expected 2 actions at " << key;
+            EXPECT_FALSE(std::isnan(strategy[0])) << "NaN pass probability at " << key;
+            EXPECT_FALSE(std::isnan(strategy[1])) << "NaN bet probability at " << key;
+            EXPECT_NEAR(1.0, strategy[0] + strategy[1], 1e-9) << "Does not sum to 1 at " << key;
     }
 
     constexpr double kTol = 0.02;
