@@ -3,10 +3,9 @@
 #include <algorithm>
 #include <stdexcept>
 
-// @todo Finish constructor 
 InfoSet::InfoSet(std::size_t number_of_actions)
 {
-    if (number_of_actions < 1)
+    if (number_of_actions == 0)
     {
         throw std::invalid_argument("InfoSet requries atleast 1 action");
     }
@@ -17,23 +16,56 @@ InfoSet::InfoSet(std::size_t number_of_actions)
 
 std::vector<double> InfoSet::current_strategy() const
 {
-    const double total = std::max(0.0, regret_sum[0]) + std::max(0.0, regret_sum[1]);
+    // check that regret_sum is not empty
+    const std::size_t n = regret_sum.size();
+    if (n == 0)
+    {
+        return {};
+    }
+    std::vector<double> strategy(n, 0.0);
+    double total = 0.0;
+
+    for (std::size_t i = 0; i < n; i++)
+    {
+        strategy[i] = std::max(0.0, regret_sum[i]);
+        total += strategy[i];
+    }
 
     if (total > 0.0)
     {
-        return {std::max(0.0, regret_sum[0]) / total, std::max(0.0, regret_sum[1]) / total};
+        for (double &p : strategy)
+        {
+            p /= total;
+        }
+        return strategy;
     }
-    return {0.5, 0.5};
-}
 
+    return std::vector<double>(n, 1.0 / static_cast<double>(n));
+}
 
 std::vector<double> InfoSet::average_strategy() const
 {
+    const std::size_t n = strategy_sum.size();
+    if (n == 0)
+    {
+        return {};
+    }
 
-    const double total = strategy_sum[0] + strategy_sum[1];
+    double total = 0.0;
+    for (double weight : strategy_sum)
+    {
+        total += weight;
+    }
+
     if (total > 0.0)
     {
-        return {strategy_sum[0] / total, strategy_sum[1] / total};
+        std::vector<double> strategy(n, 0.0);
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            strategy[i] = strategy_sum[i] / total;
+        }
+        return strategy;
     }
-    return {0.5, 0.5};
+
+    return std::vector<double>(n, 1.0 / static_cast<double>(n));
 }
