@@ -91,9 +91,11 @@ double cfr(std::map<std::string, InfoSet> &nodes, const Card &player_one_card, c
     // set up
     Player player = acting_player(history);
     Card active_card = (player == Player::one) ? player_one_card : player_two_card;
-    InfoSet &node = nodes[make_infoset_key(active_card, history)];
+    // InfoSet &node = nodes[make_infoset_key(active_card, history)];
 
-    std::vector<double> strategy = node.current_strategy();
+    InfoSet &node = nodes.try_emplace(make_infoset_key(active_card, history),2).first->second;
+
+    const auto strategy = node.current_strategy();
     std::vector<double> action_values{0.0, 0.0};
 
     // recurse actions

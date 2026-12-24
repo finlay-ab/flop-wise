@@ -26,8 +26,8 @@ int main()
     std::cout << "Nodes: " << nodes.size() << '\n';
     std::cout << std::fixed << std::setprecision(4);
     for (const auto& [key, node] : nodes) {
-        const auto [pass_p, bet_p] = node.average_strategy();
-        std::cout << key << ' ' << pass_p << ' ' << bet_p << '\n';
+        const auto bet = node.average_strategy();
+        std::cout << key << ' ' << bet[0] << ' ' << bet[1] << '\n';
     }
 
 
